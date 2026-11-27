@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SimpleStripeApp - Web.config TEMPLATE
+
+  Copy this file to "Web.config" (same folder) and fill in the real values.
+  Web.config is gitignored so your secrets never reach source control.
+
+  CONFIGURE THESE BEFORE RUNNING:
+    1. connectionStrings / SimpleStripeApp  -> your SQL Server instance.
+    2. appSettings / Stripe:SecretKey       -> sk_test_... from the Stripe dashboard.
+    3. appSettings / Stripe:PublishableKey  -> pk_test_... (safe to expose; used only for display).
+    4. appSettings / Stripe:WebhookSecret   -> whsec_... from the webhook endpoint you create.
+    5. appSettings / App:BaseUrl            -> the public base URL of this app (success/cancel URLs).
+
+  The Stripe SECRET KEY and WEBHOOK SECRET must never appear in client-side
+  code. They are read only in server-side code-behind.
+-->
+<configuration>
+
+  <connectionStrings>
+    <!-- Local SQL Server Express with Windows authentication. -->
+    <add name="SimpleStripeApp"
+         connectionString="Server=(localdb)\MSSQLLocalDB;Database=SimpleStripeApp;Integrated Security=True;MultipleActiveResultSets=True"
+         providerName="System.Data.SqlClient" />
+    <!-- SQL authentication alternative (comment the one above, uncomment this):
+    <add name="SimpleStripeApp"
+         connectionString="Server=localhost;Database=SimpleStripeApp;User Id=sa;Password=YourStrongPassword;MultipleActiveResultSets=True"
+         providerName="System.Data.SqlClient" />
+    -->
+  </connectionStrings>
+
+  <appSettings>
+    <!-- ======================= STRIPE KEYS (TEST MODE) ======================= -->
+    <add key="Stripe:SecretKey"      value="sk_test_REPLACE_WITH_YOUR_SECRET_KEY" />
+    <add key="Stripe:PublishableKey" value="pk_test_REPLACE_WITH_YOUR_PUBLISHABLE_KEY" />
+    <add key="Stripe:WebhookSecret"  value="whsec_REPLACE_WITH_YOUR_WEBHOOK_SIGNING_SECRET" />
+
+    <!-- ======================= SUBSCRIPTION / PRODUCT ======================= -->
+    <add key="App:ProductName" value="SimpleStripeApp Pro Subscription" />
+    <add key="App:Amount"      value="19.99" />
+    <add key="App:Currency"    value="usd" />
+
+    <!-- Public base URL used to build Stripe success/cancel redirect URLs.
+         Must match how the browser reaches the app (scheme + host + port).
+         Example for IIS Express: https://localhost:44300 -->
+    <add key="App:BaseUrl" value="https://localhost:44300" />
+
+    <!-- Use the classic, self-contained client validation script instead of the
+         ASP.NET 4.5 "unobtrusive" mode, which would require jQuery to be
+         registered via a ScriptResourceMapping. This app uses Bootstrap, not
+         jQuery, so unobtrusive mode is disabled. -->
+    <add key="ValidationSettings:UnobtrusiveValidationMode" value="None" />
+  </appSettings>
+
+  <system.web>
+    <compilation debug="true" targetFramework="4.5" />
+    <httpRuntime targetFramework="4.5" requestValidationMode="4.5" />
+
+    <!-- Forms Authentication. Unauthenticated users are sent to Login.aspx. -->
+    <authentication mode="Forms">
+      <forms loginUrl="Login.aspx"
+             defaultUrl="Dashboard.aspx"
+             timeout="60"
+             slidingExpiration="true"
+             protection="All"
+             cookieless="UseCookies"
+             name=".SIMPLESTRIPEAUTH" />
+    </authentication>
+
+    <!-- By default allow everyone (Home, Login, Register are public).
+         Individual protected pages are locked down below with <location>. -->
+    <authorization>
+      <allow users="*" />
+    </authorization>
+
+    <customErrors mode="RemoteOnly" />
+  </system.web>
+
+  <!-- Protect the dashboard: only authenticated users may request it.
+       (Payment-status enforcement happens in code-behind.) -->
+  <location path="Dashboard.aspx">
+    <system.web>
+      <authorization>
+        <deny users="?" />
+      </authorization>
+    </system.web>
+  </location>
+
+  <!-- Protect the payment page: must be logged in to pay. -->
+  <location path="Payment.aspx">
+    <system.web>
+      <authorization>
+        <deny users="?" />
+      </authorization>
+    </system.web>
+  </location>
+
+  <location path="PaymentSuccess.aspx">
+    <system.web>
+      <authorization>
+        <deny users="?" />
+      </authorization>
+    </system.web>
+  </location>
+
+  <system.webServer>
+    <!-- .ashx handlers (the Stripe webhook) are served by the default managed
+         handler, so no custom <handlers> mapping is required. -->
+    <httpProtocol>
+      <customHeaders>
+        <add name="X-Content-Type-Options" value="nosniff" />
+        <add name="X-Frame-Options" value="SAMEORIGIN" />
+      </customHeaders>
+    </httpProtocol>
+  </system.webServer>
+
+</configuration>

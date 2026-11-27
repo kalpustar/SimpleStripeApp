@@ -1,0 +1,90 @@
+/* ============================================================================
+   SimpleStripeApp - site.css
+   Small layer on top of Bootstrap 5 for a clean, minimal look.
+   ========================================================================== */
+
+:root {
+    --brand: #635bff;          /* Stripe-like indigo */
+    --brand-dark: #4b45c6;
+    --ink: #1a1a2e;
+    --muted: #6b7280;
+    --surface: #f7f8fc;
+}
+
+body {
+    color: var(--ink);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Brand mark ----------------------------------------------------------------*/
+.brand-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--brand);
+    margin-right: 6px;
+    vertical-align: baseline;
+}
+
+.navbar-brand { color: var(--ink); }
+
+/* Buttons -------------------------------------------------------------------*/
+.btn-primary {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-dark);
+    --bs-btn-hover-border-color: var(--brand-dark);
+    --bs-btn-active-bg: var(--brand-dark);
+    --bs-btn-active-border-color: var(--brand-dark);
+}
+
+a { color: var(--brand); }
+a:hover { color: var(--brand-dark); }
+
+/* Hero ----------------------------------------------------------------------*/
+.hero {
+    padding: 6rem 0 4rem;
+    background: linear-gradient(180deg, var(--surface) 0%, #ffffff 100%);
+}
+
+/* Pricing -------------------------------------------------------------------*/
+.pricing-card { border: 1px solid #ececf3; border-radius: 1rem; }
+.pricing-card .price .display-4 { color: var(--ink); }
+
+/* Auth pages (login / register / payment / status) --------------------------*/
+.auth-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+    background: var(--surface);
+}
+.auth-card { border: 1px solid #ececf3; border-radius: 1rem; }
+
+.order-summary { background: #fbfbfe; }
+
+/* Dashboard -----------------------------------------------------------------*/
+.dash-card { border: 1px solid #ececf3; border-radius: 1rem; }
+.dash-card dt { padding: .35rem 0; }
+.dash-card dd { padding: .35rem 0; }
+
+/* Status icons (success / cancel / pending) ---------------------------------*/
+.status-icon {
+    width: 64px;
+    height: 64px;
+    line-height: 64px;
+    border-radius: 50%;
+    margin: 0 auto;
+    font-size: 2rem;
+    font-weight: 700;
+}
+.status-icon.success { background: #e7f8ef; color: #14854f; }
+.status-icon.cancel  { background: #fdecec; color: #c0392b; }
+.status-icon.pending { background: #fff5e6; color: #b8860b; }
+
+/* Small helpers -------------------------------------------------------------*/
+.lock { color: var(--muted); }
+
+code { color: var(--brand-dark); }

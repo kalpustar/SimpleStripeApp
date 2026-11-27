@@ -1,0 +1,29 @@
+# ---- Secrets / local config ----
+# Real Web.config holds Stripe secret keys & connection strings. Keep it local.
+SimpleStripeApp/Web.config
+.claude/settings.local.json
+
+# ---- Build output ----
+[Bb]in/
+[Oo]bj/
+publish/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+
+# ---- Visual Studio ----
+.vs/
+*.vspscc
+*.vssscc
+*_i.c
+*_p.c
+
+# ---- Packages / restore ----
+packages/
+*.nupkg
+
+# ---- Logs / temp ----
+*.log
+*.tmp
+*~
